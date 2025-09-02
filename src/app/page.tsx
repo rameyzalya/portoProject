@@ -1,103 +1,224 @@
-import Image from "next/image";
+"use client";
+import React, { useEffect, useState } from "react";
+import Hero from "../app/components/Hero";
+import About from "../app/components/About";
+import Portofolio from "../app/components/Portofolio";
+import Contact from "../app/components/Contact";
+import Footer from "../app/components/Footer";
+import Link from "next/link";
 
-export default function Home() {
+function Page() {
+  const [menu, setMenu] = useState(false);
+  const [header, setHeader] = useState(false);
+
+  const toggleMenu = () => {
+    setMenu(!menu);
+  };
+
+  const scrollHeader = () => {
+    if (window.scrollY >= 50) {
+      setHeader(true);
+    } else {
+      setHeader(false);
+    }
+  };
+
+  useEffect(() => {
+    window.addEventListener("scroll", scrollHeader);
+    return () => {
+      window.removeEventListener("scroll", scrollHeader);
+    };
+  }, []);
+
+  // Smooth scroll function
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+      setMenu(false); // Close mobile menu after clicking
+    }
+  };
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <>
+      {/* Enhanced Sticky Header */}
+      <header
+        className={`fixed top-0 left-0 w-full flex items-center z-50 transition-all duration-300 ${
+          header
+            ? "bg-white/95 backdrop-blur-md shadow-md py-2"
+            : "bg-white/80 backdrop-blur-sm py-4"
+        }`}
+      >
+        <div className="container mx-auto flex items-center justify-between px-4">
+          {/* Logo */}
+          <div>
+            <Link
+              className={`font-bold text-xl ${
+                header ? "text-slate-800" : "text-slate-800"
+              } hover:text-slate-600 transition-colors`}
+              href="/"
+            >
+              Alya
+            </Link>
+          </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center space-x-8">
+            <button
+              onClick={() => scrollToSection("hero")}
+              className={`${
+                header
+                  ? "text-slate-700 hover:text-slate-900"
+                  : "text-slate-700 hover:text-slate-900"
+              } font-medium transition-colors cursor-pointer`}
+            >
+              Home
+            </button>
+            <button
+              onClick={() => scrollToSection("about")}
+              className={`${
+                header
+                  ? "text-slate-700 hover:text-slate-900"
+                  : "text-slate-700 hover:text-slate-900"
+              } font-medium transition-colors cursor-pointer`}
+            >
+              About
+            </button>
+            <button
+              onClick={() => scrollToSection("porto")}
+              className={`${
+                header
+                  ? "text-slate-700 hover:text-slate-900"
+                  : "text-slate-700 hover:text-slate-900"
+              } font-medium transition-colors cursor-pointer`}
+            >
+              Portfolio
+            </button>
+            <button
+              onClick={() => scrollToSection("blog")}
+              className={`${
+                header
+                  ? "text-slate-700 hover:text-slate-900"
+                  : "text-slate-700 hover:text-slate-900"
+              } font-medium transition-colors cursor-pointer`}
+            >
+              Blog
+            </button>
+            <button
+              onClick={() => scrollToSection("contact")}
+              className={`${
+                header
+                  ? "text-slate-700 hover:text-slate-900"
+                  : "text-slate-700 hover:text-slate-900"
+              } font-medium transition-colors cursor-pointer`}
+            >
+              Contact
+            </button>
+
+            {/* Login Button */}
+            <Link
+              href="/login"
+              className="bg-slate-800 hover:bg-slate-700 text-white px-6 py-2 rounded-lg font-medium transition-all duration-300"
+            >
+              Login
+            </Link>
+          </nav>
+
+          {/* Mobile Menu Button */}
+          <button
+            className={`block lg:hidden p-2 ${
+              header ? "text-slate-800" : "text-slate-800"
+            }`}
+            onClick={toggleMenu}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            <span
+              className={`bg-slate-800 block transition-all duration-300 ease-in-out h-0.5 w-6 rounded-sm ${
+                menu ? "rotate-45 translate-y-1" : "-translate-y-0.5"
+              }`}
+            ></span>
+            <span
+              className={`bg-slate-800 block transition-all duration-300 ease-in-out h-0.5 w-6 rounded-sm my-0.5 ${
+                menu ? "opacity-0" : "opacity-100"
+              }`}
+            ></span>
+            <span
+              className={`bg-slate-800 block transition-all duration-300 ease-in-out h-0.5 w-6 rounded-sm ${
+                menu ? "-rotate-45 -translate-y-1" : "translate-y-0.5"
+              }`}
+            ></span>
+          </button>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+
+        {/* Mobile Navigation */}
+        <nav
+          className={`${
+            !menu ? "hidden" : "block"
+          } lg:hidden fixed top-full left-0 w-full bg-white/95 backdrop-blur-md shadow-lg transition-all duration-300`}
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+          <div className="container mx-auto px-4 py-4">
+            <div className="flex flex-col space-y-3">
+              <button
+                onClick={() => scrollToSection("hero")}
+                className="text-slate-700 hover:text-slate-900 font-medium text-left py-2 transition-colors"
+              >
+                Home
+              </button>
+              <button
+                onClick={() => scrollToSection("about")}
+                className="text-slate-700 hover:text-slate-900 font-medium text-left py-2 transition-colors"
+              >
+                About
+              </button>
+              <button
+                onClick={() => scrollToSection("porto")}
+                className="text-slate-700 hover:text-slate-900 font-medium text-left py-2 transition-colors"
+              >
+                Portfolio
+              </button>
+              <button
+                onClick={() => scrollToSection("blog")}
+                className="text-slate-700 hover:text-slate-900 font-medium text-left py-2 transition-colors"
+              >
+                Blog
+              </button>
+              <button
+                onClick={() => scrollToSection("contact")}
+                className="text-slate-700 hover:text-slate-900 font-medium text-left py-2 transition-colors"
+              >
+                Contact
+              </button>
+              <Link
+                href="/login"
+                className="bg-slate-800 hover:bg-slate-700 text-white px-6 py-2 rounded-lg font-medium text-center mt-2 transition-all duration-300"
+              >
+                Login
+              </Link>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      {/* Sections with padding to account for fixed header */}
+      <section id="hero" className="pt-16">
+        <Hero />
+      </section>
+      <section id="about" className="pt-20 pb-20">
+        <About />
+      </section>
+      <section id="porto" className="pt-20 pb-20 bg-slate-100">
+        <Portofolio />
+      </section>
+      <section id="contact" className="pt-20 pb-20">
+        <Contact />
+      </section>
+      <section className="bg-slate-800 pt-20 pb-10">
+        <Footer />
+      </section>
+    </>
   );
 }
+
+export default Page;

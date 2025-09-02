@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 :root {
+  /* Paksa background putih dan foreground hitam */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #000000;
 }
 
 @theme inline {
@@ -12,12 +13,14 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Hapus atau comment out media query dark mode
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
 }
+*/
 
 body {
   background: var(--background);
